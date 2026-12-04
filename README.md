@@ -1,6 +1,10 @@
 # playlistcli
 CLI-утилита для фильтрации и анализа плейлиста
 
+![Python](https://img.shields.io/badge/python-3.14%2B-blue)
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.svg)
+![Tests](https://img.shields.io/badge/tests-27%20passed-brightgreen)
+
 ## О ПРОЕКТЕ
 "playlistcli" - утилита, которая читает файл с треками (в формате json) и применяет к нему фильтры по жанру, длительности, BPM, сохраняет результат.
 Поддерживает три режима: "analyze" (фильтр через анализ + история), "process" (фильтр + запись), "stats" (сводная статистика).
@@ -97,3 +101,10 @@ PYTHONPATH=src:. python -m unittest discover tests -v
 27 тестов, покрывают фабрики, декораторы, аналиазтор и конвейер.
 
 ## СТРУКТУРА ПРОЕКТА
+## ЛИЦЕНЗИЯ
+
+GPL-3.0 см. [LICENSE] (LICENSE)
+
+## ССЫЛКА НА РЕПОЗИТОРИЙ 
+
+https://github.com/farpsi/Study_stuff
