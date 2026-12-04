@@ -19,3 +19,24 @@ CLI-утилита для фильтрации и анализа плейлис�
 
 ## ЗАПУСК
 Все команды выполняются из корня проекта с "PYTHONPATH=src" (пакет лежит в "src/playlistcli", "main.py" в корне)
+
+### СПРАВКА
+bash 
+PYTHONPATH=src python main.py --help
+
+### Запуск режима "process" (фильтр + запись)
+```bash
+PYTHONPATH=src python main.py \
+-i data/input.json \
+-o data/output.json \
+--mode process \
+--genre rock \
+--max-duration 220 \
+--min-bpm 90 \
+--max-bpm 120 \
+-v
+```
+Читает "data/input.json", оставляет треки жанра "rock" длительностью не больше 220 секунд BPM в диапазоне от 90 до 120 секунд, записывает в "data/output.json" . Флаг "-v" включает подробный вывод.
+
+
+
