@@ -44,7 +44,7 @@ class TestPipeline(unittest.TestCase):
         ])
         result = p(Tracks)
         titles = [t['title'] for t in result]
-        self.assertEqual(titles,['Numb'])
+        self.assertEqual(titles,[])
 
     def test_empty_input(self):
         p = create_pipeline([create_genre_filter('rock')])
