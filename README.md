@@ -21,12 +21,18 @@ CLI-утилита для фильтрации и анализа плейлис�
 ## УСТАНОВКА
 Зависимостей нет, используется стандартная библиотека Python 3.14+
 
+```bash
+git clone https://github.com/farpsi/Study_stuff.git
+cd Study_stuff
+```
+
 ## ЗАПУСК
 Все команды выполняются из корня проекта с "PYTHONPATH=src" (пакет лежит в "src/playlistcli", "main.py" в корне)
 
 ### СПРАВКА
-bash 
+```bash 
 PYTHONPATH=src python main.py --help
+```
 
 ### Запуск режима "process" (фильтр + запись)
 ```bash
