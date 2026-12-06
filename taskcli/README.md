@@ -107,6 +107,41 @@ PYTHONPATH=src:. python -m unittest discover tests -v
 27 тестов, покрывают фабрики, декораторы, аналиазтор и конвейер.
 
 ## СТРУКТУРА ПРОЕКТА
+
+`taskcli/` #точка входа CLI
+- `data/` 
+  - `app.log` #журнал (в .gitignore)
+  - `input.json` #входные данные (коммитится)
+  - `input.txt`
+  - `output.txt`
+  - `output.json` #результат (в .gitignore)
+- `examples/` 
+  - `demo_usage.py` #примеры запуска
+  - `demo_usage.sh`
+- `src/playlistcli/`
+  - `analyzers/` # class Playlist
+     - `__init__.py`
+     - `analyzer.py`
+  - `decorators/` #декораторы @log_calls, count_calls, retry
+    - `__init__.py`
+    - `tools.py`
+  - `factories/` # фабрики-замыкания
+    - `__init__.py`
+    - `transformers.py`
+  - `pipeline/` #class MusicPipeline
+  - `__init__.py` #версия + публичный API
+  - `fileio.py` #load_data, save_data, write_log
+- `tests/` # 27 unit-тестов
+  - `__init__.py`
+  - `fixtures.py`
+  - `test_analyzers.py`
+  - `test_decorators.py`
+  - `test_factories.py`
+  - `test_pipeline.py` 
+- `LICENSE`
+- `README.md`
+- `main.py`
+- `requermets.txt`
 ## ЛИЦЕНЗИЯ
 
 GPL-3.0 см. [LICENSE] (LICENSE)
