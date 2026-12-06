@@ -1,23 +1,23 @@
 import unittest
-from playlistcli.decorators import log_call, count_call, retry
+from playlistcli.decorators import log_calls, count_calls, retry
 
 class TestLogCalls(unittest.TestCase):
     def test_returns_result(self):
-         @log_call
+         @log_calls
          def add(a,b):
               return a+b
          self.assertEqual(add(2,3),5)
 
 class TestCountCalls(unittest.TestCase):
     def test_count_calls(self):
-        @count_call
+        @count_calls
         def f():
             return 1
         f(); f(); f()
         self.assertEqual(f.call_count, 3)
     
     def test_zero_initially(self):
-        @count_call
+        @count_calls
         def f():
             return 1
         self.assertEqual(f.call_count, 0)
@@ -50,7 +50,7 @@ class TestRetry(unittest.TestCase):
     def test_raises_after_all_attemps(self):
         calls = {'n': 0}
 
-        @retry
+        @retry(times=2)
         def always_fail():
             calls['n']+=1
             raise ValueError('nope')
