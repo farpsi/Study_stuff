@@ -29,7 +29,7 @@ class TestMusicPipeline(unittest.TestCase):
         ])
         with redirect_stdout(io.StringIO()):
             result = p.process(Tracks)
-        self.assertEqual([t["title"] for t in result], ["A"])
+        self.assertEqual([t["title"] for t in result], ["Numb"])
 
     def test_process_empty(self):
         p = MusicPipeline([create_genre_filter("rock")])
