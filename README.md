@@ -4,7 +4,7 @@ CLI-утилита для фильтрации и анализа плейлис�
 
 ![Python](https://img.shields.io/badge/python-3.14%2B-blue)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.svg)
-![Tests](https://img.shields.io/badge/tests-27%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-41%20passed-brightgreen)
 
 ## О ПРОЕКТЕ
 "playlistcli" - утилита, которая читает файл с треками (в формате json) и применяет к нему фильтры по жанру, длительности, BPM, сохраняет результат.
