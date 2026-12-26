@@ -171,8 +171,8 @@ coverage run -m pytest tests/ -v
 coverage report
 
 ## Результат
-
-$ coverage report
+```
+$coverage report
 Name                                        Stmts   Miss  Cover
 ---------------------------------------------------------------
 src\playlistcli\__init__.py                     4      0   100%
@@ -194,7 +194,7 @@ tests\test_factories.py                        40      0   100%
 tests\test_pipeline.py                         16      0   100%
 ---------------------------------------------------------------
 TOTAL                                         328     20    94%
-
+```
 
 ## Анализ
 - **Хуже всего покрыт `fileio.py` (55%)** - непокрытые ветки ошибок (IsADirectoryError, PermissionError, пустой файл, save_data).
