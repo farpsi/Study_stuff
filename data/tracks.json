@@ -1,0 +1,7 @@
+[
+  {"title": "Песня ветра",    "genre": "rock",    "duration": 180, "bpm": 120},
+  {"title": "Ночной город",    "genre": "pop",     "duration": 210, "bpm": 100},
+  {"title": "Осенний блюз",    "genre": "rock",    "duration": 240, "bpm": 80},
+  {"title": "Танцуй со мной",  "genre": "pop",     "duration": 190, "bpm": 128},
+  {"title": "Рассвет",         "genre": "ambient", "duration": 300, "bpm": 60}
+]

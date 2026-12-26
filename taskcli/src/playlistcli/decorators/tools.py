@@ -1,5 +1,6 @@
 import functools
 import time
+import logging
 
 def log_calls(func):
     """ информация о каждом вызове функции """
@@ -8,13 +9,13 @@ def log_calls(func):
         args_repr = [repr(a) for a in args]
         kwargs_repr = [f'{k} =  {v!r}' for k,v in kwargs.items()]
         signature = ', '.join(args_repr + kwargs_repr)
-        print(f'[LOG] Вызов {func.__name__}({signature})')
+        logger.debug("Вызов %s(%s)", func.__name__, signature)
         try:
             result = func(*args, **kwargs)
         except Exception as e:
-            print(f'[LOG] {func.__name__} выбросил {type(e).__name__}: {e}')
+            logger.error("Ошибка в %s: %s", func.__name__, e)
             raise
-        print(f'[LOG] {func.__name__} -> {result!r}')
+        logger.debug("%s вернул: %r", func.__name__,result)
         return result
     return wrapper
 
@@ -38,7 +39,7 @@ def retry(times=3):
                     return func(*args, **kwargs)
                 except Exception as e:
                     last_exc = e
-                    print(f'[RETRY] {func.__name__}: попытка {attempt}/{times}'
+                    logger.error(f'[RETRY] {func.__name__}: попытка {attempt}/{times}'
                           f' провалилась ({type(e).__name__}: {e})')
                     if attempt < times:
                         time.sleep(0.05)

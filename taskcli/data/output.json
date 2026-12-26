@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Song A",
+    "artist": "Band X",
+    "genre": "rock",
+    "duration": 200,
+    "bpm": 120
+  },
+  {
+    "title": "Song B",
+    "artist": "Band X",
+    "genre": "rock",
+    "duration": 350,
+    "bpm": 90
+  },
+  {
+    "title": "Song E",
+    "artist": "Band X",
+    "genre": "rock",
+    "duration": 240,
+    "bpm": 140
+  }
+]

@@ -111,6 +111,49 @@ PYTHONPATH=src:. python -m unittest discover tests -v
 
 GPL-3.0 см. [LICENSE] (LICENSE)
 
+## ОТЧЁТ
+### Отладка
+
+| № | строка кода | как проявляется | как нашёл (отладчик) | как исправил |
+|---|---|---|---|---|
+| 1 | 31 строка | тест 1: 4 трека вместо 2 (проходили все, кроме rock) | Breakpoint в genre_filter, Step Over по list comprehension, в Variables увидел 'rock' != 'rock' -> False | заменила != на == |
+| 2 | 39 строка | тест 2: 5 треков вместо 2 (все проходили) | Breakpoint в duration_filter, p t.get('length', 0) -> всегда 0, 0 <= 200 = True | заменила " length " на " duration " |
+| 3 | 47 строка | тест 3: 3 трека вместо 5 (отсекались границы 60 и 128) | Breakpoint, p t['bpm'] для «Рассвета» = 60, 60 < 60 = False | заменила <= с обоих сторона |
+| 4 | 55 строка | тест 4: 0 (или 1) трек, средний фильтр не применялся | Breakpoint в pipeline, p len(selected) -> 2 вместо 3 | for f in filters: |
+| 5 | 111 строка | тест 5: playlist2.history() непустая после фильтрации playlist1 | Breakpoint в __init__, p id(history) для двух объектов → одинаковый | history=None, list(history) if history else [] |
+| 6 | 121 строка | тест 6: len=1120 вместо 5 | Breakpoint, p sum(...) -> 1120, ожидалось 5 | return len(self._tracks) |
+| 7 | 158 строка | тест 7: type(result[0]) = str, ожидался dict | Breakpoint на return, Step Over, в Variables current - dict, возврат - str | return current |
+
+*Для поиска и устранения багов использовала VS Code breakpoint кликом слева от строки + F5*
+
+### Профилирование
+
+![cumtime](image.png)
+
+| № | функция | ncalls | tottime | cumtime | доля cumtime | что делает |
+|---|---|---|---|---|---|---|
+|1| process | 1000 | 0.009| 0.020 | 100 % | главный цикл конвейера: перебирает фильтры, вызывает их, логирует шаги |
+|2| genre_filter | 5000 | 0.004 | 0.006 | 30 % | фильтр по жанру: нормализует строку, сравнивает |
+|3| logging.debug | 4000 | 0.001 | 0.002 | 10 % | логирование каждого шага process() |
+|4| dict.get | 10000 | 0.002 | 0.002 | 10 % | доступ к полям трека |
+|5| len | 9000 | 0.001 | 0.001 | 5 % | подсчёт длины списка треков на каждом шаге |
+
+### timeit
+
+process: 0.0044 сек / 1000 вызовов
+analyze: 0.0038 сек / 1000 вызовов
+stats: 0.0026 сек / 1000 вызовов
+
+### Выводы
+
+1. Главное узкое место - genre_filter (30% cumtime): нормализация жанра (lower + strip) выполняется при каждом вызове, хотя данные не меняются. Рекомендация: кэшировать нормализованные жанры через functools.lru_cache или нормализовать жанры один раз при загрузке (load_data).
+
+2. Логирование в цикле process - 15% cumtime: logger.debug + isEnabledFor на каждом шаге. Рекомендация: логировать итог (logger.debug("process: %d -> %d", len(tracks), len(current))) вместо каждого шага, либо проверять logger.isEnabledFor(logging.DEBUG) перед тяжёлым форматированием.
+
+3. dict.get - 10000 вызовов: при больших данных станет узким местом. Рекомендация: operator.itemgetter или предварительное извлечение полей.
+
+4. process сам по себе не оптимизируется - он агрегирует время фильтров; оптимизировать нужно genre_filter и логирование.
+
 ## ССЫЛКА НА РЕПОЗИТОРИЙ 
 
 https://github.com/farpsi/Study_stuff

@@ -1,0 +1,11 @@
+[2026-12-13 18:22:27] [INFO] Запуск приложения, режим: process
+[2026-12-13 18:22:27] [DEBUG] Аргументы CLI: {'input': WindowsPath('data/input.json'), 'output': WindowsPath('data/output.json'), 'mode': 'process', 'verbose': True, 'genre': 'rock', 'max_duration': None, 'min_bpm': None, 'max_bpm': None}
+[2026-12-13 18:22:27] [DEBUG] Версия playlistcli: 1.0.0
+[2026-12-13 18:22:27] [INFO] Загружено 6 треков из data\input.json
+[2026-12-13 18:22:27] [DEBUG] MusicPipeline создан с 1 фильтрами
+[2026-12-13 18:22:27] [DEBUG] Конвейер: старт, треков на входе: 6, фильтров: 1
+[2026-12-13 18:22:27] [DEBUG] Шаг 1/1 [genre_filter(rock)]: 6 → 3 (отсеяно 3), осталось: ['Song A', 'Song B', 'Song E']
+[2026-12-13 18:22:27] [DEBUG] Конвейер: финиш, треков на выходе: 3
+[2026-12-13 18:22:27] [DEBUG] Записано 3 записей в data\output.json
+[2026-12-13 18:22:27] [INFO] Сохранено 3 треков в data\output.json
+[2026-12-13 18:22:27] [INFO] Завершение работы
