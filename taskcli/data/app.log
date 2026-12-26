@@ -1,4 +1,0 @@
-[2026-12-26 15:32:24] [INFO] Запуск playlistcli 1.0.0
-[2026-12-26 15:32:24] [INFO] Аргументы: Namespace(input='data/input.json', output='data/output.json', mode='stats', verbose=False, genre=None, max_duration=None, min_bpm=None, max_bpm=None)
-[2026-12-26 15:32:24] [INFO] Загружено 5 треков из data/input.json
-[2026-12-26 15:32:24] [INFO] Завершение работы

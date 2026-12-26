@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Песня ветра",
+    "genre": "rock",
+    "duration": 180,
+    "bpm": 120
+  },
+  {
+    "title": "Осенний блюз",
+    "genre": "rock",
+    "duration": 240,
+    "bpm": 80
+  }
+]

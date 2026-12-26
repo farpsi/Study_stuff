@@ -1,8 +1,9 @@
 from pathlib import Path
 import json
+import logging
 from datetime import datetime
 
-LOG_PATH = Path("data/app.log")
+logger = logging.getLogger("playlistcli")
 
 def load_data(path: Path) -> list:
     """Читает JSON-файл с треками
@@ -30,7 +31,7 @@ def load_data(path: Path) -> list:
 
     #Пустой файл -> [] + предупреждение
     if not text.strip():
-        print(f"Файл пустой: {path}")
+        logger.warning("Файл пустой: %s",path)
         return []
 
     #Парсинг JSON
@@ -66,9 +67,4 @@ def save_data(path: Path, data: list) -> None:
         )
     except PermissionError:
         raise PermissionError(f"Нет прав на запись: {path}")
-
-def write_log(level: str, message: str) -> None:
-    LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    with LOG_PATH.open('a', encoding='utf-8') as f:
-        f.write(f'[{timestamp}] [{level}] {message}\n')
+    logger.debug("Записано %d записей в %s",len(data), path)

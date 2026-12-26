@@ -1,0 +1,35 @@
+[2026-12-26 13:10:14] [INFO] Запуск приложения, режим: process
+[2026-12-26 13:10:14] [DEBUG] Аргументы CLI: {'input': WindowsPath('data/tracks.json'), 'output': WindowsPath('data/output.json'), 'mode': 'process', 'verbose': False, 'genre': None, 'max_duration': None, 'min_bpm': None, 'max_bpm': None}
+[2026-12-26 13:10:14] [DEBUG] Версия playlistcli: 1.0.0
+[2026-12-26 13:10:14] [ERROR] Файл не найден: Файл не найден: data\tracks.json
+[2026-12-26 13:24:14] [INFO] Запуск приложения, режим: process
+[2026-12-26 13:24:14] [DEBUG] Аргументы CLI: {'input': WindowsPath('data/tracks.json'), 'output': WindowsPath('data/output.json'), 'mode': 'process', 'verbose': False, 'genre': None, 'max_duration': None, 'min_bpm': None, 'max_bpm': None}
+[2026-12-26 13:24:14] [DEBUG] Версия playlistcli: 1.0.0
+[2026-12-26 13:24:14] [ERROR] Файл не найден: Файл не найден: data\tracks.json
+[2026-12-26 13:30:42] [INFO] Запуск приложения, режим: process
+[2026-12-26 13:30:42] [DEBUG] Аргументы CLI: {'input': WindowsPath('data/tracks.json'), 'output': WindowsPath('data/output.json'), 'mode': 'process', 'verbose': False, 'genre': None, 'max_duration': None, 'min_bpm': None, 'max_bpm': None}
+[2026-12-26 13:30:42] [DEBUG] Версия playlistcli: 1.0.0
+[2026-12-26 13:30:42] [INFO] Загружено 6 треков из data\tracks.json
+[2026-12-26 13:30:42] [INFO] Сохранено 6 треков в data\output.json
+[2026-12-26 13:30:42] [INFO] Завершение работы
+[2026-12-26 13:39:00] [INFO] Запуск приложения, режим: process
+[2026-12-26 13:39:00] [DEBUG] Аргументы CLI: {'input': WindowsPath('data/tracks.json'), 'output': WindowsPath('data/output.json'), 'mode': 'process', 'verbose': False, 'genre': 'rock', 'max_duration': None, 'min_bpm': None, 'max_bpm': None}
+[2026-12-26 13:39:00] [DEBUG] Версия playlistcli: 1.0.0
+[2026-12-26 13:39:00] [INFO] Загружено 6 треков из data\tracks.json
+[2026-12-26 13:39:00] [INFO] Сохранено 3 треков в data\output.json
+[2026-12-26 13:39:00] [INFO] Завершение работы
+[2026-12-26 13:41:46] [INFO] Запуск приложения, режим: stats
+[2026-12-26 13:41:46] [DEBUG] Аргументы CLI: {'input': WindowsPath('data/tracks.json'), 'output': WindowsPath('data/output.json'), 'mode': 'stats', 'verbose': False, 'genre': None, 'max_duration': None, 'min_bpm': None, 'max_bpm': None}
+[2026-12-26 13:41:46] [DEBUG] Версия playlistcli: 1.0.0
+[2026-12-26 13:41:46] [INFO] Загружено 6 треков из data\tracks.json
+[2026-12-26 13:41:46] [INFO] Завершение работы
+[2026-12-26 15:55:11] [INFO] Запуск приложения, режим: process
+[2026-12-26 15:55:11] [DEBUG] Аргументы CLI: {'input': WindowsPath('data/tracks.json'), 'output': WindowsPath('data/output.json'), 'mode': 'process', 'verbose': False, 'genre': 'rock', 'max_duration': None, 'min_bpm': None, 'max_bpm': None}
+[2026-12-26 15:55:11] [DEBUG] Версия playlistcli: 1.0.0
+[2026-12-26 15:55:11] [ERROR] Ошибка данных: Некорректный JSON в data\tracks.json: Illegal trailing comma before end of array: line 6 column 79 (char 402)
+[2026-12-26 16:03:46] [INFO] Запуск приложения, режим: process
+[2026-12-26 16:03:46] [DEBUG] Аргументы CLI: {'input': WindowsPath('data/tracks.json'), 'output': WindowsPath('data/output.json'), 'mode': 'process', 'verbose': False, 'genre': 'rock', 'max_duration': None, 'min_bpm': None, 'max_bpm': None}
+[2026-12-26 16:03:46] [DEBUG] Версия playlistcli: 1.0.0
+[2026-12-26 16:03:46] [INFO] Загружено 5 треков из data\tracks.json
+[2026-12-26 16:03:46] [INFO] Сохранено 2 треков в data\output.json
+[2026-12-26 16:03:46] [INFO] Завершение работы

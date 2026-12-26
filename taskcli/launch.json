@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: buggy_playlist",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/debugging/buggy_playlist.py",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

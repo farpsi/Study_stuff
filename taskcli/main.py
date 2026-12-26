@@ -1,35 +1,43 @@
 """CLI-утилита"""
 import argparse
+import logging
 import json
 import sys
 from pathlib import Path
 
-from playlistcli.fileio import load_data,  save_data, write_log 
+SRC_DIR = Path(__file__).resolve().parent / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+    
+from playlistcli.fileio import load_data,  save_data
 from playlistcli import __version__
 from playlistcli.factories import (
     create_genre_filter,
     create_duration_filter,
     create_bpm_filter,
-    create_pipeline,
 )
 from playlistcli.pipeline import MusicPipeline
 from playlistcli.analyzers import Playlist
+from playlistcli.logger import setup_logging
 
-def parse_args() -> argparse.Namespace:
+logger = logging.getLogger("playlistcli")
+
+
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="CLI для фильтрации плейлиста",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    parser.add_argument("-i", "--input", required=True, type=str,
+    parser.add_argument("-i", "--input", required=True, type=Path,
                         help="Путь к входному JSON-файлу с треками")
-    parser.add_argument("-o", "--output", default="data/output.json", type=str,
+    parser.add_argument("-o", "--output", default="data/output.json", type=Path,
                         help="Путь к выходному файлу")
     parser.add_argument("-m", "--mode", default="process",
                         choices=["process", "analyze", "stats"],
                         help="Режим работы")
     parser.add_argument("-v", "--verbose", action="store_true",
-                        help="Подробный вывод")
-    # специфичные аргументы (от фабрик)
+                        help="Включить DEBUG-логи в консоли")
+    # фильтры
     parser.add_argument("--genre", type=str, default=None,
                         help="Фильтр по жанру, например rock")
     parser.add_argument("--max-duration", type=int, default=None,
@@ -38,8 +46,7 @@ def parse_args() -> argparse.Namespace:
                         help="Минимальный BPM")
     parser.add_argument("--max-bpm", type=int, default=None,
                         help="Максимальный BPM")
-    return parser.parse_args()
-
+    return parser  
 
 def build_filters(args) -> list:
     """Собирает список предикатов из аргументов CLI"""
@@ -55,128 +62,94 @@ def build_filters(args) -> list:
     return filters
 
 
-def mode_process(data, args):
+def mode_process(data:list, args: argparse.Namespace):
     filters = build_filters(args)
     if not filters:
-        print("Фильтры не заданы — возвращаю исходные данные")
+        logger.info("Фильтры не заданы — возвращаю исходные данные")
         return data
-
-    current = data
-    for f in filters:
-        before = len(current)
-        current = [t for t in current if f(t)]
-        after = len(current)
-        name = getattr(f, "__name__","filter")
-        write_log("INFO", f'Фильтр {name}: {before} -> {after}')
-        if args.verbose:
-            print(f'[FILTER] {name}: {before} -> {after}')
-    return current
-    #pipeline = MusicPipeline(filters)
-    #return pipeline.process(data)
+    pipeline = MusicPipeline(filters)
+    return pipeline.process(data)
 
 
-def mode_analyze(data, args):
+def mode_analyze(data, args: argparse.Namespace):
     pl = Playlist(data)
     for f in build_filters(args):
         pl(f)
-    print(f"Размер после анализа: {len(pl)}")
+    logger.info("Размер после анализа: %d", len(pl))
     for h in pl.history():
-        print(f"  {h}")
+        logger.debug("  %s",h)
     return pl.tracks
 
 
 def mode_stats(data, args):
-    print(f"Всего треков: {len(data)}")
+    logger.info("Всего треков: %d", len(data))
     if data:
         durations = [t.get("duration", 0) for t in data]
         bpms = [t.get("bpm", 0) for t in data]
         genres = {t.get("genre", "?") for t in data}
-        print(f"Длительность: min={min(durations)}, max={max(durations)}")
-        print(f"BPM: min={min(bpms)}, max={max(bpms)}")
-        print(f"Уникальных жанров: {len(genres)} — {sorted(genres)}")
+        logger.info("Длительность: min=%d, max=%d", min(durations), max(durations))
+        logger.info("BPM: min=%d, max=%d", min(bpms), max(bpms))
+        logger.info("Уникальных жанров: %d - %s", len(genres), sorted(genres))
     return data
+
+def _load(input_path: Path) -> list:
+    """Читает JSON через load_data, возвращает список треков.
+    Бросает исключения — их ловит main()"""
+    return load_data(input_path)
+
+
+def _save(output_path: Path, data: list) -> None:
+    """Сохраняет через save_data (единая точка записи)"""
+    save_data(output_path, data)
 
 
 def main() -> int:
-    args = parse_args()
-    write_log("INFO",f"Запуск playlistcli {__version__}")
-    write_log("INFO",f"Аргументы: {args}")
-    if args.verbose:
-        print(f"Версия: {__version__}")
-        print(f"Аргументы: {args}")
+    args = build_parser().parse_args()
 
-    input_path = Path(args.input)
-    if not input_path.exists():
-        print(f"Файл не найден: {input_path}", file=sys.stderr)
-        return 1
-    if input_path.is_dir():
-        print(f"Указан путь к папке: {input_path}", file=sys.stderr)
-        return 1
+    # логирование - в самом начале
+    logger = setup_logging(Path("data/app.log"), verbose=args.verbose)
+    logger.info("Запуск приложения, режим: %s", args.mode)
+    logger.debug("Аргументы CLI: %s", vars(args))
+    logger.debug("Версия playlistcli: %s", __version__)
+
+    # загрузка
     try:
-        text = input_path.read_text(encoding="utf-8")
-        data = json.loads(text) if text.strip() else []
-        if not text.strip():
-            print(f"Файл пустой: {input_path}")
-    except json.JSONDecodeError as e:
-        print(f"Некорректный JSON: {e}", file=sys.stderr)
-        return 3
-    except PermissionError:
-        print(f"Нет прав на чтение: {input_path}", file=sys.stderr)
-        return 1
+        data = _load(args.input)
     except FileNotFoundError as e:
-        write_log('ERROR', str(e))
-        print(f'{e}', file=sys.stderr)
-        return 1
-    try:
-        data = load_data(Path(args.input))
-    except FileNotFoundError as e:
-        write_log('ERROR', str(e))
-        print(f'{e}', file = sys.stderr)
+        logger.error("Файл не найден: %s", e)
         return 1
     except IsADirectoryError as e:
-        write_log("ERROR", str(e))
-        print(f'{e}', file=sys.stderr)
+        logger.error("Указан путь к папке: %s", e)
         return 1
     except PermissionError as e:
-        write_log("ERROR", str(e))
-        print(f'{e}', file=sys.stderr)
+        logger.error("Нет прав на чтение: %s", e)
         return 1
-    except ValueError as e:
-        write_log("ERROR", str(e))
-        print(f'{e}', file = sys.stderr)
+    except json.JSONDecodeError as e:
+        logger.error("Некорректный JSON: %s", e)
         return 3
-    write_log("INFO", f"Загружено {len(data)} треков из {args.input}")
+    except ValueError as e:
+        logger.error("Ошибка данных: %s", e)
+        return 3
 
+    if not data:
+        logger.warning("Файл пуст или не содержит треков: %s", args.input)
+    logger.info("Загружено %d треков из %s", len(data), args.input)
+
+    # обработка
     if args.mode == "process":
         result = mode_process(data, args)
+        try:
+            _save(args.output, result)
+        except PermissionError as e:
+            logger.error("Нет прав на запись: %s", e)
+            return 2
+        logger.info("Сохранено %d треков в %s", len(result), args.output)
     elif args.mode == "analyze":
         result = mode_analyze(data, args)
     else:
         result = mode_stats(data, args)
 
-    if args.mode == "process":
-        try:
-            save_data(Path(args.output), result)
-            write_log("INFO", f'Сохранено {len(result)} треков в {args.output}')
-            print(f"Записано в {args.output}")
-        except PermissionError as e:
-            write_log("ERROR", str(e))
-            print(f'{e}', file= sys.stderr)
-            return 2
-        
-    if args.mode == "process":
-        out_path = Path(args.output)
-        try:
-            out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_text(
-                json.dumps(result, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
-            print(f"Записано в {out_path}")
-        except PermissionError:
-            print(f"Нет прав на запись: {out_path}", file=sys.stderr)
-            return 2
-    write_log("INFO", "Завершение работы")
+    logger.info("Завершение работы")
     return 0
 
 
