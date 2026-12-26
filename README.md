@@ -1,3 +1,4 @@
+HEAD
 # playlistcli
 CLI-утилита для фильтрации и анализа плейлиста
 
@@ -157,3 +158,4 @@ stats: 0.0026 сек / 1000 вызовов
 ## ССЫЛКА НА РЕПОЗИТОРИЙ 
 
 https://github.com/farpsi/Study_stuff
+
