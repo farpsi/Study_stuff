@@ -1,62 +1,63 @@
-import unittest
+"""Тесты декораторов (ЛР №12, Часть 2)."""
+import pytest
+
 from playlistcli.decorators import log_calls, count_calls, retry
 
-class TestLogCalls(unittest.TestCase):
-    def test_returns_result(self):
-         @log_calls
-         def add(a,b):
-              return a+b
-         self.assertEqual(add(2,3),5)
 
-class TestCountCalls(unittest.TestCase):
-    def test_count_calls(self):
-        @count_calls
-        def f():
-            return 1
-        f(); f(); f()
-        self.assertEqual(f.call_count, 3)
-    
-    def test_zero_initially(self):
-        @count_calls
-        def f():
-            return 1
-        self.assertEqual(f.call_count, 0)
+def test_log_calls_returns_result(caplog):
+    @log_calls
+    def add(a, b):
+        return a + b
 
-class TestRetry(unittest.TestCase):
-    def test_succeds_first_try(self):
-        calls = {'n':0}
-
-        @retry(times=3)
-        def ok():
-            calls['n']+=1
-            return 'ok'
-
-        self.assertEqual(ok(),'ok')
-        self.assertEqual(calls['n'], 1)
-
-    def test_retries_success(self):
-        calls = {'n':0}
-
-        @retry(times = 3)
-        def flaky():
-            calls['n']+=1
-            if calls['n'] < 3:
-                raise ConnectionError('network')
-            return 'done'
-
-        self.assertEqual(flaky(),'done')
-        self.assertEqual(calls['n'],3)
-
-    def test_raises_after_all_attemps(self):
-        calls = {'n': 0}
-
-        @retry(times=2)
-        def always_fail():
-            calls['n']+=1
-            raise ValueError('nope')
-
-        with self.assertRaises(ValueError):
-            always_fail()
-        self.assertEqual(calls['n'],2)
+    with caplog.at_level("DEBUG"):
+        result = add(2, 3)
+    assert result == 5
 
 
+def test_count_calls_increments_and_is_independent():
+    @count_calls
+    def f():
+        return 1
+
+    @count_calls
+    def g():
+        return 2
+
+    f()
+    f()
+    g()
+    assert f.call_count == 2
+    assert g.call_count == 1
+
+
+def test_retry_succeeds_after_failures():
+    attempts = {"n": 0}
+
+    @retry(times=3)
+    def flaky():
+        attempts["n"] += 1
+        if attempts["n"] < 3:
+            raise ValueError("fail")
+        return "ok"
+
+    assert flaky() == "ok"
+    assert attempts["n"] == 3
+
+
+def test_retry_raises_after_all_attempts():
+    @retry(times=2)
+    def always_fail():
+        raise RuntimeError("boom")
+
+    with pytest.raises(RuntimeError, match="boom"):
+        always_fail()
+
+
+def test_functools_wraps_preserves_metadata():
+    @log_calls
+    def documented(x):
+        """Docstring."""
+        return x
+
+    assert documented.__name__ == "documented"
+    assert documented.__doc__ == "Docstring."

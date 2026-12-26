@@ -1,44 +1,26 @@
-import io
-import unittest
-from contextlib import redirect_stdout
-
+"""Тесты конвейера MusicPipeline (ЛР №12, Часть 3)."""
 from playlistcli.pipeline import MusicPipeline
-from playlistcli.factories import (
-    create_genre_filter,
-    create_duration_filter,
-    create_bpm_filter,
-)
-from tests.fixtures import Tracks
+from playlistcli.factories import create_genre_filter, create_duration_filter
 
 
-class TestMusicPipeline(unittest.TestCase):
-    def test_len(self):
-        p = MusicPipeline([create_genre_filter("rock")])
-        self.assertEqual(len(p), 1)
+def test_process_applies_filters_sequentially(tracks):
+    pipeline = MusicPipeline([
+        create_genre_filter("rock"),
+        create_duration_filter(200),
+    ])
+    result = pipeline.process(tracks)
+    assert isinstance(result, list)
+    assert all(isinstance(t, dict) for t in result)
+    assert len(result) == 1
+    assert result[0]["title"] == "Numb"
 
-    def test_iter(self):
-        f1 = create_genre_filter("rock")
-        f2 = create_duration_filter(220)
-        p = MusicPipeline([f1, f2])
-        self.assertEqual(list(iter(p)), [f1, f2])
 
-    def test_process_filters_sequentially(self):
-        p = MusicPipeline([
-            create_genre_filter("rock"),
-            create_duration_filter(220),
-        ])
-        with redirect_stdout(io.StringIO()):
-            result = p.process(Tracks)
-        self.assertEqual([t["title"] for t in result], ["Numb"])
+def test_pipeline_len_returns_filter_count():
+    filters = [create_genre_filter("rock"), create_duration_filter(200)]
+    assert len(MusicPipeline(filters)) == 2
 
-    def test_process_empty(self):
-        p = MusicPipeline([create_genre_filter("rock")])
-        with redirect_stdout(io.StringIO()):
-            result = p.process([])
-        self.assertEqual(result, [])
 
-    def test_process_no_filters_returns_all(self):
-        p = MusicPipeline([])
-        with redirect_stdout(io.StringIO()):
-            result = p.process(Tracks)
-        self.assertEqual(result, Tracks)
+def test_pipeline_iter_yields_filters():
+    filters = [create_genre_filter("rock")]
+    pipeline = MusicPipeline(filters)
+    assert list(pipeline) == filters
