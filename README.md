@@ -164,6 +164,45 @@ stats: 0.0026 сек / 1000 вызовов
 
 4. process сам по себе не оптимизируется - он агрегирует время фильтров; оптимизировать нужно genre_filter и логирование.
 
+# Отчёт о покрытии кода (ЛР №12)
+
+## Команда
+coverage run -m pytest tests/ -v
+coverage report
+
+## Результат
+
+$ coverage report
+Name                                        Stmts   Miss  Cover
+---------------------------------------------------------------
+src\playlistcli\__init__.py                     4      0   100%
+src\playlistcli\analyzers\__init__.py           2      0   100%
+src\playlistcli\analyzers\analyzer.py          25      2    92%
+src\playlistcli\decorators\__init__.py          2      0   100%
+src\playlistcli\decorators\tools.py            42      3    93%
+src\playlistcli\factories\__init__.py           2      0   100%
+src\playlistcli\factories\transformers.py      28      0   100%
+src\playlistcli\fileio.py                      31     14    55%
+src\playlistcli\pipeline\__init__.py            2      0   100%
+src\playlistcli\pipeline\processor.py          22      0   100%
+tests\__init__.py                               0      0   100%
+tests\conftest.py                              14      0   100%
+tests\test_analyzers.py                        21      0   100%
+tests\test_decorators.py                       43      1    98%
+tests\test_edge_cases.py                       34      0   100%
+tests\test_factories.py                        40      0   100%
+tests\test_pipeline.py                         16      0   100%
+---------------------------------------------------------------
+TOTAL                                         328     20    94%
+
+
+## Анализ
+- **Хуже всего покрыт `fileio.py` (55%)** - непокрытые ветки ошибок (IsADirectoryError, PermissionError, пустой файл, save_data).
+- **`analyzer.py` (92%)** - ветка «... и ещё N треков»; tools.py (93%) - kwargs в log_calls.
+- **Лучше всего покрыты `transformers.py`, `processor.py`, `__init__.py` - 100%**
+## Вывод
+Итоговое покрытие - 94% (≥ 70%). Основные модули (factories, analyzers, pipeline) покрыты > 83%. Узкое место программы: fileio.py. 
+
 ## ССЫЛКА НА РЕПОЗИТОРИЙ 
 
 https://github.com/farpsi/Study_stuff
