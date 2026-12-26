@@ -1,4 +1,3 @@
-HEAD
 # playlistcli
 CLI-утилита для фильтрации и анализа плейлиста
 
@@ -104,8 +103,18 @@ PYTHONPATH=src python main.py -i data/input.json --mode stats
 
 ```bash
 PYTHONPATH=src:. python -m unittest discover tests -v
+pip install -r requirements.txt
+pytest tests/ -v
 ```
-27 тестов, покрывают фабрики, декораторы, аналиазтор и конвейер.
+41 тестов, покрывают фабрики, декораторы, аналиазтор и конвейер.
+
+## ПОКРЫТИЕ
+```
+bash
+coverage run -m pytest tests/ -v
+coverage report
+coverage html   # открыть htmlcov/index.html
+```
 
 ## СТРУКТУРА ПРОЕКТА
 ## ЛИЦЕНЗИЯ
