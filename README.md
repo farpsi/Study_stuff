@@ -31,13 +31,14 @@ cd Study_stuff
 
 ### СПРАВКА
 ```bash 
+cd ~/Study_stuff/taskcli
 PYTHONPATH=src python main.py --help
 ```
 
 ### Запуск режима "process" (фильтр + запись)
 ```bash
 PYTHONPATH=src python main.py \
--i data/input.json \
+-i data/tracks.json \
 -o data/output.json \
 --mode process \
 --genre rock \
@@ -46,12 +47,12 @@ PYTHONPATH=src python main.py \
 --max-bpm 120 \
 -v
 ```
-Читает "data/input.json", оставляет треки жанра "rock" длительностью не больше 220 секунд BPM в диапазоне от 90 до 120 секунд, записывает в "data/output.json" . Флаг "-v" включает подробный вывод.
+Читает "data/tracks.json", оставляет треки жанра "rock" длительностью не больше 220 секунд BPM в диапазоне от 90 до 120 секунд, записывает в "data/output.json" . Флаг "-v" включает подробный вывод.
 
 ### Режим "analyze" (фильтр через анализатор)
 ```bash
 PYTHONPATH=src python main.py \
--i data/input.jsonn \
+-i data/tracks.json \
 --mode analyze \
 --genre rock
 ```
@@ -59,7 +60,7 @@ PYTHONPATH=src python main.py \
 
 ### РЕЖИМ "stats" (сводная статистика)
 ```bash
-PYTHONPATH=src python main.py -i data/input.json --mode stats
+PYTHONPATH=src python main.py -i data/tracks.json --mode stats
 ```
 Показывает:
 - общее количество треков;
@@ -97,16 +98,14 @@ PYTHONPATH=src python main.py -i data/input.json --mode stats
 [YYYY-MM-DD HH:MM:SS] [LEVEL] сообщение
 ```
 
-Уровни: "INFO", "WARNING", "ERROR". Логируются запуск, аргументы, загрузка данных, каждый применённый фильтр, сохранение, завершение и все ошибки. 
-
+Уровни: "INFO", "WARNING", "ERROR", "DEBUG". Флаг "-v" включает DEBUG в консоли; в файл `data/app.log` всегда пишется DEBUG (режим append)
 ## ТЕСТЫ
 
 ```bash
-PYTHONPATH=src:. python -m unittest discover tests -v
 pip install -r requirements.txt
 pytest tests/ -v
 ```
-41 тестов, покрывают фабрики, декораторы, аналиазтор и конвейер.
+41 тест, покрывают фабрики, декораторы, аналиазтор и конвейер.
 
 ## ПОКРЫТИЕ
 ```
@@ -117,9 +116,33 @@ coverage html   # открыть htmlcov/index.html
 ```
 
 ## СТРУКТУРА ПРОЕКТА
+```
+taskcli/
+├── main.py
+├── src/playlistcli/
+│   ├── __init__.py
+│   ├── logger.py
+│   ├── fileio.py
+│   ├── factories/transformers.py
+│   ├── decorators/tools.py
+│   ├── analyzers/analyzer.py
+│   └── pipeline/processor.py
+├── tests/
+│   ├── conftest.py
+│   ├── test_factories.py
+│   ├── test_decorators.py
+│   ├── test_analyzers.py
+│   ├── test_pipeline.py
+│   └── test_edge_cases.py
+├── data/
+│   ├── tracks.json
+│   └── app.log
+├── requirements.txt
+└── README.md
+```
 ## ЛИЦЕНЗИЯ
 
-GPL-3.0 см. [LICENSE] (LICENSE)
+GPL-3.0 см. [LICENSE](LICENSE)
 
 ## ОТЧЁТ
 ### Отладка
